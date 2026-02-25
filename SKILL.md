@@ -6,12 +6,12 @@ description: >
   write paper summaries, update INDEX.md, search or read collected papers, brainstorm based
   on literature, or run in-depth Q&A against a curated paper collection.
   Trigger keywords: knowledge base, add paper/PDF, INDEX.md, literature management, paper-kb,
-  read papers, summarize paper. Even without an explicit "knowledge base" mention, use this
+  paper-shelf, read papers, summarize paper. Even without an explicit "knowledge base" mention, use this
   skill whenever the user wants to process documents, write summaries, or analyze papers from
   their collection.
 ---
 
-# paper-kb — Literature Knowledge Base
+# paper-shelf — Literature Knowledge Base
 
 The knowledge base stores converted documents with three access layers — a global index,
 per-document summaries, and full text — so that any amount of detail is available without
@@ -80,8 +80,10 @@ your environment supports model selection.
 
 For each sub-agent result:
 1. Ensure the papers directory exists: `mkdir -p "knowledge-base/papers"`
-2. Write `<staging_dir>/summary.md` with the returned `summary_md` content.
-3. Move to final location:
+2. If `knowledge-base/papers/<canonical_title>` already exists, append the
+   publication year or a short subtitle to the folder name to avoid collision.
+3. Write `<staging_dir>/summary.md` with the returned `summary_md` content.
+4. Move to final location:
    ```bash
    mv "<staging_dir>" "knowledge-base/papers/<canonical_title>"
    ```
@@ -115,8 +117,6 @@ Steps:
    (use the paper's real title, not the filename):
    - Strip filesystem-illegal characters (/ : * ? " < > |), replace with spaces.
    - Truncate to 120 characters.
-   - If knowledge-base/papers/ already has a folder with that name, append
-     the publication year or a subtitle to distinguish.
 
 3. Compose the full text of summary.md using exactly this format:
 
