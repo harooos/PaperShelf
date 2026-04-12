@@ -18,8 +18,8 @@ individual PNG image suitable for posting on Xiaohongshu or similar platforms.
 
 ## Card Layout
 
-- **Aspect ratio**: default 3:4 (width:height, portrait). User may request
-  other ratios (3:5, 1:1, 4:3, etc.).
+- **Aspect ratio**: default 3:5 (width:height, portrait). User may request
+  other ratios (3:4, 1:1, 4:3, etc.).
 - **Structure**: a background page with centered card elements.
 - **First card**: cover card — typically uses a dark/accent background with
   the article title, subtitle, and optional metadata.
