@@ -1,8 +1,8 @@
-# PaperShelf
+# paper-shelf
 
-A Claude Code skill that turns your documents into an AI-ready knowledge base — in one command.
+An AI coding skill that turns your documents into an AI-ready knowledge base — in one command.
 
-Drop in a PDF, a slide deck, a Word doc, or an image. PaperShelf converts it, writes a summary, and adds it to a searchable index. From then on, ask Claude anything about your collection — it navigates from the index to the right paper to the right paragraph, without loading everything at once.
+Drop in a PDF, a slide deck, a Word doc, or an image. paper-shelf converts it, writes a summary, and adds it to a searchable index. From then on, ask the AI anything about your collection — it navigates from the index to the right paper to the right paragraph, without loading everything at once.
 
 ---
 
@@ -38,17 +38,24 @@ Claude: reads INDEX → summary → digs into full text if needed
 
 ## Requirements
 
-- [Claude Code](https://claude.ai/code)
+- Any AI coding tool that supports skills (Cursor, Claude Code, Codex, etc.)
 - A [MinerU API key](https://mineru.net) — free tier available
 
 ---
 
 ## Installation
 
-Copy the skill into your Claude skills directory:
+Copy the skill into your AI tool's skills directory:
 
 ```bash
+# Cursor
+cp -r paper-shelf ~/.cursor/skills/
+
+# Claude Code
 cp -r paper-shelf ~/.claude/skills/
+
+# Codex
+cp -r paper-shelf ~/.codex/skills/
 ```
 
 Set your MinerU API key (either way works):
@@ -65,7 +72,7 @@ echo 'MINERU_API_KEY=your_key_here' >> .env
 
 ## Usage
 
-Open Claude Code in your project directory and just talk to it:
+Open your AI coding tool in the project directory and just talk to it:
 
 ```
 Add papers/my_paper.pdf to the knowledge base

@@ -1,5 +1,6 @@
 ---
-name: cloudflare-pages
+
+## name: cloudflare-pages
 description: >-
   Deploy web projects to Cloudflare Pages using the wrangler CLI.
   Use when the user wants to build and deploy a website, landing page,
@@ -7,7 +8,6 @@ description: >-
   Covers Pages Functions (serverless API), Workers KV (key-value store),
   and D1 (SQLite database). Trigger keywords: deploy website, Cloudflare,
   Pages, serverless, free hosting, static site, KV, D1.
----
 
 # Cloudflare Pages Deployment
 
@@ -36,16 +36,18 @@ Only proceed with project setup after both checks pass.
 
 ## Free tier limits (for technical decisions)
 
-| Resource | Free limit |
-|----------|-----------|
-| Pages static requests | Unlimited |
-| Pages Functions invocations | 100,000 / day |
-| KV reads | 100,000 / day |
-| KV writes | 1,000 / day |
-| KV storage | 1 GB |
-| D1 rows read | 5,000,000 / day |
-| D1 rows written | 100,000 / day |
-| D1 storage | 5 GB |
+
+| Resource                    | Free limit      |
+| --------------------------- | --------------- |
+| Pages static requests       | Unlimited       |
+| Pages Functions invocations | 100,000 / day   |
+| KV reads                    | 100,000 / day   |
+| KV writes                   | 1,000 / day     |
+| KV storage                  | 1 GB            |
+| D1 rows read                | 5,000,000 / day |
+| D1 rows written             | 100,000 / day   |
+| D1 storage                  | 5 GB            |
+
 
 **KV vs D1 decision:** KV for simple read-heavy lookups (config, allowlists). D1 when you need filtering, aggregation, or SQL queries.
 
@@ -67,19 +69,17 @@ npx wrangler d1 execute <db-name> --remote --file=migrations/001.sql
 ## Gotchas
 
 1. **Local dev bindings:** Use `wrangler pages dev` without `--kv` or `--d1` flags. Let `wrangler.toml` manage all bindings. Adding manual flags creates separate local instances that don't share data with the toml-configured ones.
-
 2. **Local D1 state:** Clearing `.wrangler/state/` (or first run) means the local D1 has no tables. Always re-run migrations locally after a clean state:
-   ```bash
+  ```bash
    npx wrangler d1 execute <db-name> --local --file=migrations/001.sql
-   ```
-
+  ```
 3. **Non-blocking writes:** Use `context.waitUntil()` for logging or analytics writes so they don't slow down the user-facing response:
-   ```javascript
+  ```javascript
    const response = json({ ok: true });
    context.waitUntil(
      env.DB.prepare('INSERT INTO logs (...) VALUES (...)').bind(...).run()
    );
    return response;
-   ```
-
+  ```
 4. **D1 datetime is UTC:** `datetime('now')` in D1 SQL returns UTC. Keep this in mind when displaying times to users in a specific timezone.
+
